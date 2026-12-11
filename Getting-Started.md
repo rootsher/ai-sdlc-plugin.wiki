@@ -49,13 +49,11 @@ $ claude --version
 
 ## Step 2: Log in
 
-Still in your terminal, just run:
-
 ```bash
 $ claude
 ```
 
-The first time, it opens a browser window and asks you to log in with your Anthropic/Claude account. Approve it, come back to the terminal, you're now inside a Claude Code session. Type `exit` or press `Ctrl+D` to leave it for now; you'll come back to it in Step 6.
+First run opens a browser login. Approve it, then `exit` or `Ctrl+D` to leave the session for now.
 
 ## Step 3: Install the GitHub CLI (`gh`) and log in
 
@@ -92,45 +90,16 @@ Required before any other `/ai-sdlc:` command will work. Details: [README, "Inst
 
 ## Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`
 
-Skip this step if you already have a single, reasonably-sized GitHub issue or task in mind, go straight to Step 9.
-
-If what you have is really a bigger story or epic (several issues' worth of work in one description), don't write each GitHub issue by hand. Talk it through in chat, or paste a description, then run:
-
 ```
 /ai-sdlc:breakdown
 ```
 
-You can also pass the description directly as an argument instead of discussing it first: `/ai-sdlc:breakdown <description>`.
-
-What happens next:
-
-1. Claude proposes several candidate issues, real titles and bodies, not one-line summaries, and stops.
-2. You confirm, edit, merge, split, add, or drop items.
-3. Once you confirm, Claude creates each approved issue on GitHub with `gh issue create` and reports back every issue number and URL. Nothing is created before you confirm.
-
-`/ai-sdlc:breakdown` only creates issues; it never starts work on them itself. Pick up each one separately with `/ai-sdlc:work #<issue-number>` in Step 9, ideally each in its own folder/worktree if you're tackling several in parallel.
+Only needed if what you have is a bigger story/epic, not a single issue. Full flow: [README, "breakdown: step by step"](https://github.com/rootsher/ai-sdlc-plugin#ai-sdlcbreakdown-step-by-step).
 
 ## Step 9: Try it, your first `/ai-sdlc:work`
-
-Pick a real GitHub issue in your repo (the one you already had, or one created in Step 8), or just describe something you want done, then type one of:
 
 ```
 /ai-sdlc:work #42
 ```
-or, with no issue at all:
-```
-/ai-sdlc:work Add a /health endpoint that returns 200 OK
-```
 
-What happens next, roughly:
-
-1. Claude writes a spec and a plan for the change, as files under `specs/...`, committing as it goes.
-2. **If** the change touches something risky (infrastructure, security, data, payments) or looks like a big change, Claude **stops** and asks you to run `/ai-sdlc:approve`. This is a real human checkpoint. Read the plan it shows you before approving.
-3. Claude implements the change, commits, runs a review, and opens a pull request on GitHub for you.
-4. You review the pull request on GitHub like you would any other PR.
-
-If a gate is waiting for you, approve it with:
-
-```
-/ai-sdlc:approve
-```
+or, with no issue: `/ai-sdlc:work <description>`. If a gate fires, approve it with `/ai-sdlc:approve`. Full flow (spec, plan, gate, PR): [README, "work: step by step"](https://github.com/rootsher/ai-sdlc-plugin#ai-sdlcwork-step-by-step).
