@@ -61,19 +61,7 @@ The first time, it opens a browser window and asks you to log in with your Anthr
 
 This plugin uses `gh` to create issues and pull requests for you, so it needs to be installed and authenticated *before* you try any `/ai-sdlc:` command.
 
-Install it for your OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
-
-Then authenticate:
-
-```bash
-$ gh auth login
-```
-
-Follow the on-screen prompts (pick GitHub.com, HTTPS, log in with a browser). Confirm it worked:
-
-```bash
-$ gh auth status
-```
+Install and authenticate it: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
 ## Step 4: Install the other required tools
 
