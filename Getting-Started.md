@@ -6,6 +6,7 @@ If you already use Claude Code day to day, you don't need this page — the [REA
 
 ## Table of contents
 
+- [What is Claude, in general](#what-is-claude-in-general)
 - [What this plugin actually is](#what-this-plugin-actually-is)
 - [Before you start: what you need](#before-you-start-what-you-need)
 - [Step 1 — Install Claude Code](#step-1--install-claude-code)
@@ -20,6 +21,17 @@ If you already use Claude Code day to day, you don't need this page — the [REA
 - [Troubleshooting](#troubleshooting)
 - [Glossary](#glossary)
 - [Where to go next](#where-to-go-next)
+
+## What is Claude, in general
+
+**Claude** is a family of AI models made by [Anthropic](https://www.anthropic.com). A few things worth knowing before you dive in:
+
+- You can talk to Claude in more than one place: [claude.ai](https://claude.ai) (chat in a browser or phone app, for general questions, writing, research), the **Claude API** (for developers embedding Claude into their own products), and **Claude Code** (a command-line tool specifically for software engineering, used by this plugin — see below).
+- Claude isn't limited to answering questions in text. In Claude Code, it acts as an *agent*: it reads your files, edits them, runs terminal commands, searches the web, and calls other tools, step by step, to get a task done rather than just describing how you'd do it.
+- There are different model sizes (currently Haiku, Sonnet, Opus, Fable) trading off speed/cost against capability. You don't need to pick one for this plugin — your Claude Code setup already has a default.
+- Claude follows instructions you give it in a given conversation, but it also reads standing instructions from files like this repository's own `CLAUDE.md` — which is exactly how `ai-sdlc-plugin` enforces its own rules (e.g. the approval gate below) consistently, without you having to repeat them every time.
+
+The rest of this page is about one specific surface, **Claude Code**, and one specific add-on for it, **this plugin**.
 
 ## What this plugin actually is
 
