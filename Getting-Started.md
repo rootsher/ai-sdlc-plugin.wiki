@@ -1,8 +1,8 @@
 # Getting Started (for first-time Claude Code users)
 
-This page walks through installing and using `ai-sdlc-plugin` in a real repository, from "nothing installed" to "my first pull request opened by `/ai-sdlc:work`."
+Installing and using `ai-sdlc-plugin`, from nothing installed to a PR opened by `/ai-sdlc:work`.
 
-Never used Claude or Claude Code at all before? Read [Introduction to Claude](Intro-to-Claude) first, this page assumes you already know roughly what they are. If you already use Claude Code day to day, you don't need either page, the [README](https://github.com/rootsher/ai-sdlc-plugin#readme) is enough.
+New to Claude/Claude Code: read [Introduction to Claude](Intro-to-Claude) first. Already use Claude Code day to day: skip both pages, the [README](https://github.com/rootsher/ai-sdlc-plugin#readme) is enough.
 
 ## Table of contents
 
@@ -20,9 +20,7 @@ Never used Claude or Claude Code at all before? Read [Introduction to Claude](In
 
 ## What this plugin actually is
 
-`ai-sdlc-plugin` is an add-on for Claude Code (see [Introduction to Claude](Intro-to-Claude) if you need the background on what Claude Code itself is). Once installed in a repository, it gives you new commands (`/ai-sdlc:work`, `/ai-sdlc:breakdown`, ...) that turn a GitHub issue into a reviewed, spec-driven pull request, with a human approval step for risky changes.
-
-You don't need to know how to code every piece yourself. Claude does the typing. But you do need a GitHub repository to work in, and a few command-line tools installed first.
+Claude Code add-on. Adds `/ai-sdlc:work`, `/ai-sdlc:breakdown`, etc. Turns a GitHub issue into a reviewed, spec-driven pull request, with a human approval step for risky changes. Background on Claude Code itself: [Introduction to Claude](Intro-to-Claude).
 
 ## Before you start: what you need
 
