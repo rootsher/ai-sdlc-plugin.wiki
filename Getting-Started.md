@@ -17,10 +17,6 @@ Never used Claude or Claude Code at all before? Read [Introduction to Claude](In
 - [Step 7: Run `/ai-sdlc:configure` (once per repository, required)](#step-7-run-ai-sdlcconfigure-once-per-repository-required)
 - [Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`](#step-8-optional-split-a-big-story-first-with-ai-sdlcbreakdown)
 - [Step 9: Try it, your first `/ai-sdlc:work`](#step-9-try-it-your-first-ai-sdlcwork)
-- [Step 10: Checking on things later](#step-10-checking-on-things-later)
-- [Troubleshooting](#troubleshooting)
-- [Glossary](#glossary)
-- [Where to go next](#where-to-go-next)
 
 ## What this plugin actually is
 
@@ -160,40 +156,3 @@ If a gate is waiting for you, approve it with:
 ```
 /ai-sdlc:approve
 ```
-
-## Step 10: Checking on things later
-
-```
-/ai-sdlc:status
-```
-
-Shows every feature/bug under `specs/` and what stage it's at. Useful if you step away and come back days later, or if someone else picks up the work.
-
-## Troubleshooting
-
-- **"`/ai-sdlc:work` won't run" / a prerequisite error**: re-check Steps 3 and 4; run `gh auth status` to confirm GitHub CLI is actually logged in.
-- **"Every `/ai-sdlc:` command is blocked"**: you haven't run `/ai-sdlc:configure` yet in this repository (Step 7). This is intentional, not a bug.
-- **Claude asks for `/ai-sdlc:approve` and you didn't expect it**: that's the approval gate doing its job for a risky or large change. Read the plan it shows you; it's not optional and can't be skipped.
-- **You want to split a big story into several issues first**: see Step 8, `/ai-sdlc:breakdown`.
-
-## Glossary
-
-| Term | Plain-English meaning |
-|---|---|
-| Terminal / command line | a text-only window where you type commands instead of clicking buttons |
-| Repository ("repo") | a project's folder, with its full history, tracked by git and hosted on GitHub |
-| git | the version-control tool that records every change to a repo's files |
-| branch | a parallel line of work inside a repo, so changes don't affect the main code until merged |
-| Claude Code | the command-line AI tool you're typing into |
-| plugin | an add-on that gives Claude Code new commands |
-| spec-kit | the underlying open-source tool that writes `spec.md`/`plan.md`/`tasks.md` |
-| issue | a GitHub issue, a description of work to do |
-| PR (pull request) | a request on GitHub to merge one branch's changes into another, reviewed before it's accepted |
-| commit | one saved, named snapshot of changes in git |
-| gate | a forced stop where a human must type `/ai-sdlc:approve` before Claude continues |
-| worktree | a separate local copy of the repo on its own branch, so you can work on two things in parallel without them colliding |
-
-## Where to go next
-
-- [README](https://github.com/rootsher/ai-sdlc-plugin#readme): the full command reference once you're comfortable with the basics.
-- [`CLAUDE.md`](https://github.com/rootsher/ai-sdlc-plugin/blob/main/CLAUDE.md): the rules this plugin's own development follows (only relevant if you're contributing to the plugin itself, not to a repo that just installs it).
