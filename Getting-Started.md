@@ -1,12 +1,11 @@
 # Getting Started (for first-time Claude Code users)
 
-This page is for people who have **never used Claude, Claude Code, or any AI coding tool before**. It walks through every step from "nothing installed" to "my first pull request opened by `/ai-sdlc:work`."
+This page walks through installing and using `ai-sdlc-plugin` in a real repository, from "nothing installed" to "my first pull request opened by `/ai-sdlc:work`."
 
-If you already use Claude Code day to day, you don't need this page. The [README](https://github.com/rootsher/ai-sdlc-plugin#readme) is enough.
+Never used Claude or Claude Code at all before? Read [Introduction to Claude](Intro-to-Claude) first, this page assumes you already know roughly what they are. If you already use Claude Code day to day, you don't need either page, the [README](https://github.com/rootsher/ai-sdlc-plugin#readme) is enough.
 
 ## Table of contents
 
-- [What is Claude, in general](#what-is-claude-in-general)
 - [What this plugin actually is](#what-this-plugin-actually-is)
 - [Before you start: what you need](#before-you-start-what-you-need)
 - [Step 1: Install Claude Code](#step-1-install-claude-code)
@@ -16,27 +15,16 @@ If you already use Claude Code day to day, you don't need this page. The [README
 - [Step 5: Open your project and start Claude Code](#step-5-open-your-project-and-start-claude-code)
 - [Step 6: Install the plugin (once per repository)](#step-6-install-the-plugin-once-per-repository)
 - [Step 7: Run `/ai-sdlc:configure` (once per repository, required)](#step-7-run-ai-sdlcconfigure-once-per-repository-required)
-- [Step 8: Try it, your first `/ai-sdlc:work`](#step-8-try-it-your-first-ai-sdlcwork)
-- [Step 9: Checking on things later](#step-9-checking-on-things-later)
+- [Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`](#step-8-optional-split-a-big-story-first-with-ai-sdlcbreakdown)
+- [Step 9: Try it, your first `/ai-sdlc:work`](#step-9-try-it-your-first-ai-sdlcwork)
+- [Step 10: Checking on things later](#step-10-checking-on-things-later)
 - [Troubleshooting](#troubleshooting)
 - [Glossary](#glossary)
 - [Where to go next](#where-to-go-next)
 
-## What is Claude, in general
-
-**Claude** is a family of AI models made by [Anthropic](https://www.anthropic.com). A few things worth knowing before you dive in:
-
-- You can talk to Claude in more than one place: [claude.ai](https://claude.ai) (chat in a browser or phone app, for general questions, writing, research), the **Claude API** (for developers embedding Claude into their own products), and **Claude Code** (a command-line tool specifically for software engineering, used by this plugin, see below).
-- Claude isn't limited to answering questions in text. In Claude Code, it acts as an *agent*: it reads your files, edits them, runs terminal commands, searches the web, and calls other tools, step by step, to get a task done rather than just describing how you'd do it.
-- There are different model sizes (currently Haiku, Sonnet, Opus, Fable) trading off speed/cost against capability. You don't need to pick one for this plugin, your Claude Code setup already has a default.
-- Claude follows instructions you give it in a given conversation, but it also reads standing instructions from files like this repository's own `CLAUDE.md`. That's exactly how `ai-sdlc-plugin` enforces its own rules (e.g. the approval gate below) consistently, without you having to repeat them every time.
-
-The rest of this page is about one specific surface, **Claude Code**, and one specific add-on for it, **this plugin**.
-
 ## What this plugin actually is
 
-- **Claude Code** is a command-line tool from Anthropic. You type instructions in plain English (or Polish, etc.), and it reads/writes files, runs commands, and talks to GitHub on your behalf, inside your own terminal.
-- **ai-sdlc-plugin** is an add-on for Claude Code. Once installed in a repository, it gives you new commands (`/ai-sdlc:work`, `/ai-sdlc:breakdown`, ...) that turn a GitHub issue into a reviewed, spec-driven pull request, with a human approval step for risky changes.
+`ai-sdlc-plugin` is an add-on for Claude Code (see [Introduction to Claude](Intro-to-Claude) if you need the background on what Claude Code itself is). Once installed in a repository, it gives you new commands (`/ai-sdlc:work`, `/ai-sdlc:breakdown`, ...) that turn a GitHub issue into a reviewed, spec-driven pull request, with a human approval step for risky changes.
 
 You don't need to know how to code every piece yourself. Claude does the typing. But you do need a GitHub repository to work in, and a few command-line tools installed first.
 
@@ -54,13 +42,13 @@ You don't need to know how to code every piece yourself. Claude does the typing.
 In your terminal:
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+$ npm install -g @anthropic-ai/claude-code
 ```
 
 Check it worked:
 
 ```bash
-claude --version
+$ claude --version
 ```
 
 ## Step 2: Log in
@@ -68,7 +56,7 @@ claude --version
 Still in your terminal, just run:
 
 ```bash
-claude
+$ claude
 ```
 
 The first time, it opens a browser window and asks you to log in with your Anthropic/Claude account. Approve it, come back to the terminal, you're now inside a Claude Code session. Type `exit` or press `Ctrl+D` to leave it for now; you'll come back to it in Step 6.
@@ -77,43 +65,63 @@ The first time, it opens a browser window and asks you to log in with your Anthr
 
 This plugin uses `gh` to create issues and pull requests for you, so it needs to be installed and authenticated *before* you try any `/ai-sdlc:` command.
 
-| OS | Install command |
-|---|---|
-| macOS | `brew install gh` |
-| Ubuntu/Debian | `sudo apt install gh` |
-| Fedora | `sudo dnf install gh` |
-| Other | [cli.github.com](https://cli.github.com/) |
+Debian/Ubuntu:
+
+```bash
+$ sudo apt install gh
+```
+
+Fedora:
+
+```bash
+$ sudo dnf install gh
+```
+
+macOS:
+
+```bash
+$ brew install gh
+```
+
+Other platforms: see [cli.github.com](https://cli.github.com/).
 
 Then authenticate:
 
 ```bash
-gh auth login
+$ gh auth login
 ```
 
 Follow the on-screen prompts (pick GitHub.com, HTTPS, log in with a browser). Confirm it worked:
 
 ```bash
-gh auth status
+$ gh auth status
 ```
 
 ## Step 4: Install the other required tools
 
-The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. If any of these commands fail, install the matching package:
+The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install whatever you're missing:
 
-| Tool | Debian/Ubuntu | Fedora |
-|---|---|---|
-| `git` | `sudo apt install git` | `sudo dnf install git` |
-| Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
-| `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
-| `jq` | `sudo apt install jq` | `sudo dnf install jq` |
+Debian/Ubuntu:
+
+```bash
+$ sudo apt install git python3 jq
+$ curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Fedora:
+
+```bash
+$ sudo dnf install git python3 jq
+$ curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
 You don't have to memorize this. If something's missing, Claude Code will tell you at the start of a session, and `/ai-sdlc:work` specifically refuses to run until everything is in place.
 
 ## Step 5: Open your project and start Claude Code
 
 ```bash
-cd path/to/your-project
-claude
+$ cd path/to/your-project
+$ claude
 ```
 
 You're now in a Claude Code session, inside your project's folder. Everything from here on, you type directly into this session.
@@ -123,9 +131,9 @@ You're now in a Claude Code session, inside your project's folder. Everything fr
 Inside the Claude Code session, run these as normal terminal commands (Claude Code lets you run shell commands with a `$`, or just ask it to run them for you):
 
 ```bash
-claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.1 --scope project
-claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
-specify init
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.1 --scope project
+$ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
+$ specify init
 ```
 
 Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current version. The `@ai-sdlc--v0.11.1` above may be out of date by the time you read this.
@@ -140,9 +148,29 @@ This is the one command you must run before any other `/ai-sdlc:` command will w
 
 It will ask what language you want Claude to use when talking to you and writing docs (code, commit messages, and branch names always stay in English, regardless of your answer). It then sets up a file Claude uses to stay consistent across the whole project. You only need to do this once per repository. Run it again later only if you want to change the language.
 
-## Step 8: Try it, your first `/ai-sdlc:work`
+## Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`
 
-Pick a real GitHub issue in your repo (or just describe something you want done), then type one of:
+Skip this step if you already have a single, reasonably-sized GitHub issue or task in mind, go straight to Step 9.
+
+If what you have is really a bigger story or epic (several issues' worth of work in one description), don't write each GitHub issue by hand. Talk it through in chat, or paste a description, then run:
+
+```
+/ai-sdlc:breakdown
+```
+
+You can also pass the description directly as an argument instead of discussing it first: `/ai-sdlc:breakdown <description>`.
+
+What happens next:
+
+1. Claude proposes several candidate issues, real titles and bodies, not one-line summaries, and stops.
+2. You confirm, edit, merge, split, add, or drop items.
+3. Once you confirm, Claude creates each approved issue on GitHub with `gh issue create` and reports back every issue number and URL. Nothing is created before you confirm.
+
+`/ai-sdlc:breakdown` only creates issues; it never starts work on them itself. Pick up each one separately with `/ai-sdlc:work #<issue-number>` in Step 9, ideally each in its own folder/worktree if you're tackling several in parallel.
+
+## Step 9: Try it, your first `/ai-sdlc:work`
+
+Pick a real GitHub issue in your repo (the one you already had, or one created in Step 8), or just describe something you want done, then type one of:
 
 ```
 /ai-sdlc:work #42
@@ -165,7 +193,7 @@ If a gate is waiting for you, approve it with:
 /ai-sdlc:approve
 ```
 
-## Step 9: Checking on things later
+## Step 10: Checking on things later
 
 ```
 /ai-sdlc:status
@@ -178,7 +206,7 @@ Shows every feature/bug under `specs/` and what stage it's at. Useful if you ste
 - **"`/ai-sdlc:work` won't run" / a prerequisite error**: re-check Steps 3 and 4; run `gh auth status` to confirm GitHub CLI is actually logged in.
 - **"Every `/ai-sdlc:` command is blocked"**: you haven't run `/ai-sdlc:configure` yet in this repository (Step 7). This is intentional, not a bug.
 - **Claude asks for `/ai-sdlc:approve` and you didn't expect it**: that's the approval gate doing its job for a risky or large change. Read the plan it shows you; it's not optional and can't be skipped.
-- **You want to split a big story into several issues first**: use `/ai-sdlc:breakdown` instead of starting with `/ai-sdlc:work`; see the [README](https://github.com/rootsher/ai-sdlc-plugin#readme) for that flow.
+- **You want to split a big story into several issues first**: see Step 8, `/ai-sdlc:breakdown`.
 
 ## Glossary
 
