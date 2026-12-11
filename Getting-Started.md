@@ -80,7 +80,7 @@ You're now in a Claude Code session, inside your project's folder. Everything fr
 
 ## Step 6: Install the plugin (once per repository)
 
-Inside the Claude Code session, run the three commands from [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo) as normal terminal commands (Claude Code lets you run shell commands with a `$`, or just ask it to run them for you). The README always has the current version tag; don't copy an old one from memory.
+Install commands: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo).
 
 ## Step 7: Run `/ai-sdlc:configure` (once per repository, required)
 
