@@ -8,15 +8,14 @@ New to Claude/Claude Code: read [Introduction to Claude](Intro-to-Claude) first.
 
 - [What this plugin actually is](#what-this-plugin-actually-is)
 - [Before you start: what you need](#before-you-start-what-you-need)
-- [Step 1: Install Claude Code](#step-1-install-claude-code)
-- [Step 2: Log in](#step-2-log-in)
-- [Step 3: Install the GitHub CLI (`gh`) and log in](#step-3-install-the-github-cli-gh-and-log-in)
-- [Step 4: Install the other required tools](#step-4-install-the-other-required-tools)
-- [Step 5: Open your project and start Claude Code](#step-5-open-your-project-and-start-claude-code)
-- [Step 6: Install the plugin (once per repository)](#step-6-install-the-plugin-once-per-repository)
-- [Step 7: Run `/ai-sdlc:configure` (once per repository, required)](#step-7-run-ai-sdlcconfigure-once-per-repository-required)
-- [Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`](#step-8-optional-split-a-big-story-first-with-ai-sdlcbreakdown)
-- [Step 9: Try it, your first `/ai-sdlc:work`](#step-9-try-it-your-first-ai-sdlcwork)
+- [Step 1: Install Claude Code and log in](#step-1-install-claude-code-and-log-in)
+- [Step 2: Install the GitHub CLI (`gh`) and log in](#step-2-install-the-github-cli-gh-and-log-in)
+- [Step 3: Install the other required tools](#step-3-install-the-other-required-tools)
+- [Step 4: Open your project and start Claude Code](#step-4-open-your-project-and-start-claude-code)
+- [Step 5: Install the plugin (once per repository)](#step-5-install-the-plugin-once-per-repository)
+- [Step 6: Run `/ai-sdlc:configure` (once per repository, required)](#step-6-run-ai-sdlcconfigure-once-per-repository-required)
+- [Step 7 (optional): Split a big story first with `/ai-sdlc:breakdown`](#step-7-optional-split-a-big-story-first-with-ai-sdlcbreakdown)
+- [Step 8: Try it, your first `/ai-sdlc:work`](#step-8-try-it-your-first-ai-sdlcwork)
 
 ## What this plugin actually is
 
@@ -31,41 +30,23 @@ Claude Code add-on. Adds `/ai-sdlc:work`, `/ai-sdlc:breakdown`, etc. Turns a Git
 | An Anthropic/Claude account (Pro, Max, Team, or an API key) | Claude Code needs this to run at all | [claude.ai](https://claude.ai) sign-up if you don't have one |
 | Node.js 18 or newer | needed to install Claude Code itself | `node --version` |
 
-## Step 1: Install Claude Code
+## Step 1: Install Claude Code and log in
 
-In your terminal:
+[Introduction to Claude, "Install Claude Code"](Intro-to-Claude#install-claude-code).
 
-```bash
-$ npm install -g @anthropic-ai/claude-code
-```
-
-Check it worked:
-
-```bash
-$ claude --version
-```
-
-## Step 2: Log in
-
-```bash
-$ claude
-```
-
-First run opens a browser login. Approve it, then `exit` or `Ctrl+D` to leave the session for now.
-
-## Step 3: Install the GitHub CLI (`gh`) and log in
+## Step 2: Install the GitHub CLI (`gh`) and log in
 
 This plugin uses `gh` to create issues and pull requests for you, so it needs to be installed and authenticated *before* you try any `/ai-sdlc:` command.
 
 Install commands per OS (includes `gh auth login`): [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
-## Step 4: Install the other required tools
+## Step 3: Install the other required tools
 
 The plugin also needs `git`, Python 3.11+, `uv`, and `jq`.
 
 Install commands per OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
-## Step 5: Open your project and start Claude Code
+## Step 4: Open your project and start Claude Code
 
 ```bash
 $ cd path/to/your-project
@@ -74,11 +55,11 @@ $ claude
 
 You're now in a Claude Code session, inside your project's folder. Everything from here on, you type directly into this session.
 
-## Step 6: Install the plugin (once per repository)
+## Step 5: Install the plugin (once per repository)
 
 Install commands: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo).
 
-## Step 7: Run `/ai-sdlc:configure` (once per repository, required)
+## Step 6: Run `/ai-sdlc:configure` (once per repository, required)
 
 ```
 /ai-sdlc:configure
@@ -86,7 +67,7 @@ Install commands: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin
 
 Required before any other `/ai-sdlc:` command will work. Details: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo).
 
-## Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`
+## Step 7 (optional): Split a big story first with `/ai-sdlc:breakdown`
 
 ```
 /ai-sdlc:breakdown
@@ -94,7 +75,7 @@ Required before any other `/ai-sdlc:` command will work. Details: [README, "Inst
 
 Only needed if what you have is a bigger story/epic, not a single issue. Full flow: [README, "breakdown: step by step"](https://github.com/rootsher/ai-sdlc-plugin#ai-sdlcbreakdown-step-by-step).
 
-## Step 9: Try it, your first `/ai-sdlc:work`
+## Step 8: Try it, your first `/ai-sdlc:work`
 
 ```
 /ai-sdlc:work #42

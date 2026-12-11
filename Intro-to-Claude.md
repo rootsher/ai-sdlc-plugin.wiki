@@ -2,6 +2,17 @@
 
 Technical reference, not specific to `ai-sdlc-plugin`. Skip to [Getting Started](Getting-Started) if you already know this.
 
+## Install Claude Code
+
+Requires Node.js 18+.
+
+```bash
+$ npm install -g @anthropic-ai/claude-code
+$ claude --version
+```
+
+First run of `claude` opens a browser login (your claude.ai account, or an API key).
+
 ## Quick tutorial: your first Claude Code session
 
 1. `cd` into any project directory, then:
