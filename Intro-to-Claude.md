@@ -1,22 +1,51 @@
 # Introduction to Claude and Claude Code
 
-This page has nothing to do with `ai-sdlc-plugin` specifically. It's background for anyone who has never used Claude or Claude Code before. If you already know roughly what these are, skip straight to [Getting Started](Getting-Started).
+Technical reference, not specific to `ai-sdlc-plugin`. Skip to [Getting Started](Getting-Started) if you already know this.
 
-## What is Claude, in general
+## Surfaces
 
-**Claude** is a family of AI models made by [Anthropic](https://www.anthropic.com). A few things worth knowing before you dive in:
+| Surface | What it is | How you access it | Billing |
+|---|---|---|---|
+| [claude.ai](https://claude.ai) | web/mobile chat app | browser or app login | subscription (Free/Pro/Max/Team/Enterprise) |
+| Claude API | REST API, `POST /v1/messages` | API key from [console.anthropic.com](https://console.anthropic.com) | pay per input/output token |
+| Claude Code | CLI agent, runs in your terminal | `npm install -g @anthropic-ai/claude-code`, then login | either your claude.ai plan's usage, or an API key billed per token (chosen on first login) |
 
-- You can talk to Claude in more than one place: [claude.ai](https://claude.ai) (chat in a browser or phone app, for general questions, writing, research), the **Claude API** (for developers embedding Claude into their own products), and **Claude Code** (a command-line tool specifically for software engineering, see below).
-- Claude isn't limited to answering questions in text. In Claude Code, it acts as an *agent*: it reads your files, edits them, runs terminal commands, searches the web, and calls other tools, step by step, to get a task done rather than just describing how you'd do it.
-- There are different model sizes (currently Haiku, Sonnet, Opus, Fable) trading off speed/cost against capability. You don't need to pick one yourself for everyday use, your setup already has a default.
-- Claude follows instructions you give it in a given conversation, but it can also read standing instructions from files in a project, a `CLAUDE.md` for example. That's how teams keep Claude consistent across a whole project without repeating the same instructions every time.
+## Models
 
-## What is Claude Code specifically
+| Tier | Trade-off |
+|---|---|
+| fastest/cheapest (currently "Haiku") | simple, high-volume tasks |
+| balanced (currently "Sonnet") | default for most coding work |
+| most capable (currently "Opus"/"Fable") | hardest reasoning, slower/costlier |
 
-**Claude Code** is a command-line tool from Anthropic. You type instructions in plain English (or any language you prefer), and it reads/writes files, runs commands, and can talk to services like GitHub on your behalf, inside your own terminal.
+Claude Code picks a default tier for you. Override per session with `/model`.
 
-Claude Code itself is general-purpose: nothing about it is tied to any one project or workflow. What turns it into a specific workflow, like turning a GitHub issue into a reviewed pull request, is a **plugin** installed on top of it. That's exactly what `ai-sdlc-plugin` is.
+## How Claude Code actually works
+
+- It's an agent loop: the model emits a tool call, the CLI runtime executes it, the result is fed back into the conversation, repeat, until the model stops emitting tool calls.
+- Built-in tools: `Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob`, `WebFetch`, `WebSearch`, `Agent` (spawns a subagent in a separate context), and more.
+- Filesystem scope = your current working directory and below, by default. It won't touch files outside it unless you point it there.
+- Permission modes per tool call: ask every time (default), `acceptEdits` (auto-approve file edits), `plan` (read-only, no execution), `bypassPermissions` (no prompts at all). Configurable in `.claude/settings.json`.
+- Context window: a finite token budget per conversation. Older turns get summarized automatically ("compaction") once it fills up; you don't need to manage this yourself.
+- Extension points:
+  - **Slash commands**: Markdown files under `.claude/commands/` (or shipped by a plugin), invoked as `/name`. `/ai-sdlc:work` is one.
+  - **Subagents**: separate-context workers, invoked via the `Agent` tool, defined as `.claude/agents/*.md`.
+  - **Hooks**: shell commands run on lifecycle events (`PreToolUse`, `UserPromptSubmit`, etc.), configured in `.claude/settings.json`. `ai-sdlc-plugin`'s approval gate is one of these.
+  - **MCP servers**: external processes exposing extra tools/resources over the Model Context Protocol, configured in `.mcp.json` or settings.
+  - **Plugins**: a bundle of commands + agents + hooks, installed from a marketplace with `claude plugin install`. `ai-sdlc-plugin` is one.
+- Standing project instructions: a `CLAUDE.md` file at the repo root is loaded into every session automatically; this is how a project enforces its own conventions without repeating them in chat.
+
+## Quick command reference
+
+| Command | Does |
+|---|---|
+| `claude` | start an interactive session in the current directory |
+| `claude --version` | print the installed CLI version |
+| `claude plugin install <name>@<marketplace>` | install a plugin |
+| `/model` | switch model tier for this session |
+| `/help` | list built-in slash commands |
+| `exit` / `Ctrl+D` | leave the session |
 
 ## Next
 
-[Getting Started](Getting-Started): installing Claude Code and `ai-sdlc-plugin`, and using them in a real repository.
+[Getting Started](Getting-Started): installing and using `ai-sdlc-plugin` specifically.
