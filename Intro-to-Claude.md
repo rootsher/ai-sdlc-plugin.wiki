@@ -2,6 +2,22 @@
 
 Technical reference, not specific to `ai-sdlc-plugin`. Skip to [Getting Started](Getting-Started) if you already know this.
 
+## Quick tutorial: your first Claude Code session
+
+1. `cd` into any project directory, then:
+   ```bash
+   $ claude
+   ```
+2. Type a request in plain language, press Enter:
+   ```
+   > add a .gitignore for a Node project
+   ```
+3. Claude proposes a tool call (e.g. `Write .gitignore`) and shows a diff/preview. Default mode asks you to approve each one: `y` to allow, `n` to deny, or allow all of that type for the session.
+4. It keeps calling tools (read files, run commands, edit code) and reporting back until the task is done, then stops and waits for your next message.
+5. `exit` or `Ctrl+D` to leave the session.
+
+That's the whole loop: you type a goal, Claude breaks it into tool calls, you approve, it executes, repeat. Everything below is reference detail on top of that loop.
+
 ## Surfaces
 
 | Surface | What it is | How you access it | Billing |
