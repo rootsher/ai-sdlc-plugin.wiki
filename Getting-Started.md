@@ -65,25 +65,7 @@ The first time, it opens a browser window and asks you to log in with your Anthr
 
 This plugin uses `gh` to create issues and pull requests for you, so it needs to be installed and authenticated *before* you try any `/ai-sdlc:` command.
 
-Debian/Ubuntu:
-
-```bash
-$ sudo apt install gh
-```
-
-Fedora:
-
-```bash
-$ sudo dnf install gh
-```
-
-macOS:
-
-```bash
-$ brew install gh
-```
-
-Other platforms: see [cli.github.com](https://cli.github.com/).
+Install it for your OS: [cli.github.com/manual/installation](https://cli.github.com/manual/installation).
 
 Then authenticate:
 
@@ -99,21 +81,7 @@ $ gh auth status
 
 ## Step 4: Install the other required tools
 
-The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install whatever you're missing:
-
-Debian/Ubuntu:
-
-```bash
-$ sudo apt install git python3 jq
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Fedora:
-
-```bash
-$ sudo dnf install git python3 jq
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install whatever you're missing, using your OS's package manager or the tool's own install docs: [git](https://git-scm.com/downloads), [Python](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/getting-started/installation/), [jq](https://jqlang.org/download/).
 
 You don't have to memorize this. If something's missing, Claude Code will tell you at the start of a session, and `/ai-sdlc:work` specifically refuses to run until everything is in place.
 
