@@ -65,7 +65,9 @@ Install and authenticate it: [README, "Prerequisites"](https://github.com/rootsh
 
 ## Step 4: Install the other required tools
 
-The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install commands per OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
+The plugin also needs `git`, Python 3.11+, `uv`, and `jq`.
+
+Install commands per OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
 ## Step 5: Open your project and start Claude Code
 
