@@ -61,7 +61,7 @@ The first time, it opens a browser window and asks you to log in with your Anthr
 
 This plugin uses `gh` to create issues and pull requests for you, so it needs to be installed and authenticated *before* you try any `/ai-sdlc:` command.
 
-Install it for your OS: [cli.github.com/manual/installation](https://cli.github.com/manual/installation).
+Install it for your OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
 Then authenticate:
 
@@ -77,7 +77,7 @@ $ gh auth status
 
 ## Step 4: Install the other required tools
 
-The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install whatever you're missing, using your OS's package manager or the tool's own install docs: [git](https://git-scm.com/downloads), [Python](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/getting-started/installation/), [jq](https://jqlang.org/download/).
+The plugin also needs `git`, Python 3.11+, `uv`, and `jq`. Install commands per OS: [README, "Prerequisites"](https://github.com/rootsher/ai-sdlc-plugin#prerequisites).
 
 You don't have to memorize this. If something's missing, Claude Code will tell you at the start of a session, and `/ai-sdlc:work` specifically refuses to run until everything is in place.
 
@@ -92,15 +92,7 @@ You're now in a Claude Code session, inside your project's folder. Everything fr
 
 ## Step 6: Install the plugin (once per repository)
 
-Inside the Claude Code session, run these as normal terminal commands (Claude Code lets you run shell commands with a `$`, or just ask it to run them for you):
-
-```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.1 --scope project
-$ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
-$ specify init
-```
-
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current version. The `@ai-sdlc--v0.11.1` above may be out of date by the time you read this.
+Inside the Claude Code session, run the three commands from [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo) as normal terminal commands (Claude Code lets you run shell commands with a `$`, or just ask it to run them for you). The README always has the current version tag; don't copy an old one from memory.
 
 ## Step 7: Run `/ai-sdlc:configure` (once per repository, required)
 
