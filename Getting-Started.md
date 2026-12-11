@@ -84,13 +84,11 @@ Install commands: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin
 
 ## Step 7: Run `/ai-sdlc:configure` (once per repository, required)
 
-This is the one command you must run before any other `/ai-sdlc:` command will work. In your Claude Code session, type:
-
 ```
 /ai-sdlc:configure
 ```
 
-It will ask what language you want Claude to use when talking to you and writing docs (code, commit messages, and branch names always stay in English, regardless of your answer). It then sets up a file Claude uses to stay consistent across the whole project. You only need to do this once per repository. Run it again later only if you want to change the language.
+Required before any other `/ai-sdlc:` command will work. Details: [README, "Install"](https://github.com/rootsher/ai-sdlc-plugin#install-once-per-repo).
 
 ## Step 8 (optional): Split a big story first with `/ai-sdlc:breakdown`
 
